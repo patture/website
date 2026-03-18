@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineVerse — Movie Ticket Booking</title>
+    <meta name="description"
+        content="Book movie tickets online instantly. Choose your movie, seats, and showtime with CineVerse." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🎬</span>
+            <span class="brand-name">CineVerse</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active">Movies</a>
+            <a href="#" class="nav-link">Cinemas</a>
+            <a href="#" class="nav-link">Offers</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-sign-in" id="profileBtn">👤 My Account</button>
+        </div>
+    </nav>
+
+    <!-- HERO / STEPS INDICATOR -->
+    <div class="steps-bar" id="stepsBar">
+        <div class="step active" data-step="1"><span class="step-num">1</span> Select Movie</div>
+        <div class="step-divider"></div>
+        <div class="step" data-step="2"><span class="step-num">2</span> Pick Seats</div>
+        <div class="step-divider"></div>
+        <div class="step" data-step="3"><span class="step-num">3</span> Confirm & Pay</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- ======================== STEP 1: MOVIE SELECTION ======================== -->
+        <section class="page" id="page1">
+            <div class="page-header">
+                <h1>Now Showing</h1>
+                <p>Select a movie to continue booking your tickets</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-wrap">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍  Search movies..." />
+            </div>
+
+            <!-- Genre Filter -->
+            <div class="genre-filter" id="genreFilter">
+                <button class="genre-btn active" data-genre="all">All</button>
+                <button class="genre-btn" data-genre="action">Action</button>
+                <button class="genre-btn" data-genre="drama">Drama</button>
+                <button class="genre-btn" data-genre="sci-fi">Sci-Fi</button>
+                <button class="genre-btn" data-genre="thriller">Thriller</button>
+                <button class="genre-btn" data-genre="comedy">Comedy</button>
+                <button class="genre-btn" data-genre="animation">Animation</button>
+            </div>
+
+            <!-- Movie Cards Grid -->
+            <div class="movies-grid" id="moviesGrid"></div>
+        </section>
+
+        <!-- ======================== STEP 2: SEAT SELECTION ======================== -->
+        <section class="page hidden" id="page2">
+            <div class="page-header">
+                <button class="back-btn" id="backToMovies">← Back</button>
+                <div>
+                    <h1 id="selectedMovieTitle">Movie Title</h1>
+                    <p id="selectedMovieInfo">Select your preferred seats below</p>
+                </div>
+            </div>
+
+            <!-- Showtime Picker -->
+            <div class="showtime-section">
+                <h3 class="section-label">Choose Showtime</h3>
+                <div class="showtime-grid" id="showtimeGrid"></div>
+            </div>
+
+            <!-- Date Picker -->
+            <div class="date-section">
+                <h3 class="section-label">Select Date</h3>
+                <div class="date-grid" id="dateGrid"></div>
+            </div>
+
+            <!-- Screen -->
+            <div class="screen-wrap">
+                <div class="screen"></div>
+                <p class="screen-label">SCREEN</p>
+            </div>
+
+            <!-- Seat Legend -->
+            <div class="seat-legend">
+                <div class="legend-item">
+                    <div class="legend-seat available"></div> Available
+                </div>
+                <div class="legend-item">
+                    <div class="legend-seat selected"></div> Selected
+                </div>
+                <div class="legend-item">
+                    <div class="legend-seat occupied"></div> Occupied
+                </div>
+                <div class="legend-item">
+                    <div class="legend-seat vip"></div> VIP
+                </div>
+            </div>
+
+            <!-- Seat Map -->
+            <div class="seat-map-container">
+                <div class="seat-map" id="seatMap"></div>
+            </div>
+
+            <!-- Booking Summary Bar -->
+            <div class="summary-bar" id="summaryBar">
+                <div class="summary-info">
+                    <span id="selectedSeatsDisplay">No seats selected</span>
+                    <span class="summary-total" id="totalPrice">₹0</span>
+                </div>
+                <button class="btn-proceed" id="proceedBtn">Proceed to Payment</button>
+            </div>
+        </section>
+
+        <!-- ======================== STEP 3: CONFIRM & PAY ======================== -->
+        <section class="page hidden" id="page3">
+            <div class="page-header">
+                <button class="back-btn" id="backToSeats">← Back</button>
+                <div>
+                    <h1>Order Summary</h1>
+                    <p>Review your booking details before paying</p>
+                </div>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Order Card -->
+                <div class="order-card">
+                    <div class="order-movie-banner" id="orderMovieBanner">
+                        <div class="order-movie-info">
+                            <h2 id="orderTitle"></h2>
+                            <p id="orderGenre"></p>
+                        </div>
+                    </div>
+
+                    <div class="order-details">
+                        <div class="detail-row"><span>📅 Date</span><strong id="orderDate"></strong></div>
+                        <div class="detail-row"><span>⏰ Time</span><strong id="orderTime"></strong></div>
+                        <div class="detail-row"><span>💺 Seats</span><strong id="orderSeats"></strong></div>
+                        <div class="detail-row"><span>🎟️ Tickets</span><strong id="orderTickets"></strong></div>
+                        <div class="detail-row"><span>🏛️ Screen</span><strong>Screen 4 — Dolby Atmos</strong></div>
+                        <div class="divider"></div>
+                        <div class="detail-row"><span>Subtotal</span><strong id="orderSubtotal"></strong></div>
+                        <div class="detail-row"><span>Convenience Fee</span><strong id="orderFee"></strong></div>
+                        <div class="detail-row total-row"><span>Total</span><strong id="orderTotal"></strong></div>
+                    </div>
+                </div>
+
+                <!-- Payment Card -->
+                <div class="payment-card">
+                    <h3 class="section-label">Payment Method</h3>
+                    <div class="payment-methods" id="paymentMethods">
+                        <label class="pay-option" for="upipay">
+                            <input type="radio" name="payment" id="upipay" value="upi" checked />
+                            <div class="pay-icon">📱</div>
+                            <div class="pay-label">UPI / Wallet</div>
+                        </label>
+                        <label class="pay-option" for="cardpay">
+                            <input type="radio" name="payment" id="cardpay" value="card" />
+                            <div class="pay-icon">💳</div>
+                            <div class="pay-label">Credit / Debit Card</div>
+                        </label>
+                        <label class="pay-option" for="netpay">
+                            <input type="radio" name="payment" id="netpay" value="net" />
+                            <div class="pay-icon">🏦</div>
+                            <div class="pay-label">Net Banking</div>
+                        </label>
+                    </div>
+
+                    <!-- UPI Section -->
+                    <div class="pay-form" id="upiForm">
+                        <input type="text" class="form-input" placeholder="Enter UPI ID (e.g. name@upi)"
+                            id="upiInput" />
+                    </div>
+
+                    <!-- Card Section -->
+                    <div class="pay-form hidden" id="cardForm">
+                        <input type="text" class="form-input" placeholder="Card Number" maxlength="19" id="cardNum" />
+                        <div class="form-row">
+                            <input type="text" class="form-input" placeholder="MM / YY" maxlength="5" id="cardExpiry" />
+                            <input type="text" class="form-input" placeholder="CVV" maxlength="3" id="cardCvv" />
+                        </div>
+                        <input type="text" class="form-input" placeholder="Name on Card" id="cardName" />
+                    </div>
+
+                    <!-- Net Banking -->
+                    <div class="pay-form hidden" id="netForm">
+                        <select class="form-input form-select" id="bankSelect">
+                            <option value="">Select your bank</option>
+                            <option>State Bank of India</option>
+                            <option>HDFC Bank</option>
+                            <option>ICICI Bank</option>
+                            <option>Axis Bank</option>
+                            <option>Kotak Mahindra Bank</option>
+                            <option>Punjab National Bank</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-pay" id="payBtn">🔒 Pay Now</button>
+                    <p class="pay-note">🔐 Secured by 256-bit SSL encryption</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SUCCESS SCREEN ======================== -->
+        <section class="page hidden" id="pageSuccess">
+            <div class="success-container">
+                <div class="success-icon">🎉</div>
+                <h1 class="success-title">Booking Confirmed!</h1>
+                <p class="success-sub">Your tickets are on the way. Check your email for the e-ticket.</p>
+
+                <div class="ticket-card" id="ticketCard">
+                    <div class="ticket-top">
+                        <div class="ticket-movie-name" id="ticketMovie"></div>
+                        <div class="ticket-badge" id="ticketRating"></div>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="ticket-col">
+                            <span class="ticket-label">DATE</span>
+                            <span class="ticket-val" id="ticketDate"></span>
+                        </div>
+                        <div class="ticket-col">
+                            <span class="ticket-label">TIME</span>
+                            <span class="ticket-val" id="ticketTime"></span>
+                        </div>
+                        <div class="ticket-col">
+                            <span class="ticket-label">SEATS</span>
+                            <span class="ticket-val" id="ticketSeats"></span>
+                        </div>
+                        <div class="ticket-col">
+                            <span class="ticket-label">TOTAL PAID</span>
+                            <span class="ticket-val ticket-price" id="ticketTotal"></span>
+                        </div>
+                    </div>
+                    <div class="ticket-barcode">
+                        <div class="barcode-lines" id="barcodeLines"></div>
+                        <div class="barcode-num" id="barcodeNum"></div>
+                    </div>
+                    <div class="ticket-tear"></div>
+                </div>
+
+                <button class="btn-home" id="bookAgainBtn">🎬 Book Another Movie</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
